@@ -1,0 +1,41 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  tags?: string[];
+  image?: string;
+  link?: string;
+  github?: string;
+}
+
+const { title, description, tags = [], image, link, github } = Astro.props;
+---
+
+<div class="bg-surface rounded-xl border border-border overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+  {image && (
+    <img src={image} alt={title} class="w-full h-48 object-cover" />
+  )}
+  <div class="p-5">
+    <h3 class="font-semibold text-lg mb-2">{title}</h3>
+    <p class="text-text-muted text-sm leading-relaxed mb-3">{description}</p>
+    {tags.length > 0 && (
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        {tags.map(tag => (
+          <span class="text-xs px-2 py-0.5 bg-blue-50 text-primary-light rounded-full font-medium">{tag}</span>
+        ))}
+      </div>
+    )}
+    <div class="flex gap-3 mt-3">
+      {link && (
+        <a href={link} target="_blank" rel="noopener noreferrer" class="text-sm text-primary-light hover:text-primary font-medium transition-colors">
+          访问项目 &rarr;
+        </a>
+      )}
+      {github && (
+        <a href={github} target="_blank" rel="noopener noreferrer" class="text-sm text-text-muted hover:text-text font-medium transition-colors">
+          GitHub &rarr;
+        </a>
+      )}
+    </div>
+  </div>
+</div>

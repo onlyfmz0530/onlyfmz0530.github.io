@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+---
+
+<BaseLayout title="项目" description="我的项目作品集">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4">项目</h1>
+    <p class="text-text-muted mb-10">我参与和完成的项目展示。</p>
+
+    {projects.length === 0 ? (
+      <div class="text-center py-16 text-text-muted">
+        <p class="text-lg mb-2">暂无项目</p>
+        <p class="text-sm">在 src/content/projects/ 目录下添加 .md 文件来创建项目卡片</p>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map(project => (
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            tags={project.data.tags}
+            image={project.data.image}
+            link={project.data.link}
+            github={project.data.github}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

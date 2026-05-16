@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+const sortedPosts = posts
+  .map(post => ({
+    slug: post.slug,
+    title: post.data.title,
+    date: post.data.date,
+    excerpt: post.data.excerpt || post.body?.substring(0, 150) + '...' || '',
+    tags: post.data.tags || [],
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout title="博客" description="我的博客文章">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4">博客</h1>
+    <p class="text-text-muted mb-10">技术分享、生活记录与思考。</p>
+
+    {sortedPosts.length === 0 ? (
+      <div class="text-center py-16 text-text-muted">
+        <p class="text-lg mb-2">暂无文章</p>
+        <p class="text-sm">在 src/content/blog/ 目录下添加 .md 文件来创建博客文章</p>
+      </div>
+    ) : (
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {sortedPosts.map(post => (
+          <BlogCard
+            title={post.title}
+            date={post.date}
+            excerpt={post.excerpt}
+            slug={post.slug}
+            tags={post.tags}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

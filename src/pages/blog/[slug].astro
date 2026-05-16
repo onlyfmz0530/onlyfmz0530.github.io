@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<BaseLayout title={post.data.title} description={post.data.excerpt}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <header class="mb-8">
+      <time class="text-sm text-text-muted block mb-2">{post.data.date}</time>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4">{post.data.title}</h1>
+      {post.data.tags && post.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {post.data.tags.map((tag: string) => (
+            <span class="text-xs px-2 py-0.5 bg-blue-50 text-primary-light rounded-full font-medium">{tag}</span>
+          ))}
+        </div>
+      )}
+    </header>
+    <div class="prose max-w-none" set:html={post.rendered?.html || ''} />
+    <div class="mt-12 pt-6 border-t border-border">
+      <a href="/blog" class="text-primary-light hover:text-primary font-medium transition-colors">
+        &larr; 返回博客列表
+      </a>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1e40af;
+  --color-primary-light: #3b82f6;
+  --color-accent: #0ea5e9;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+}
+
+body {
+  @apply bg-bg text-text antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 博客文章 Markdown 渲染样式 */
+.prose h1 { @apply text-3xl font-bold mt-8 mb-4; }
+.prose h2 { @apply text-2xl font-bold mt-6 mb-3; }
+.prose h3 { @apply text-xl font-semibold mt-5 mb-2; }
+.prose p { @apply my-3 leading-relaxed; }
+.prose ul { @apply list-disc pl-6 my-3; }
+.prose ol { @apply list-decimal pl-6 my-3; }
+.prose li { @apply my-1; }
+.prose a { @apply text-primary-light underline hover:text-primary; }
+.prose code { @apply bg-gray-100 rounded px-1.5 py-0.5 text-sm; }
+.prose pre { @apply bg-gray-900 text-gray-100 rounded-lg p-4 my-4 overflow-x-auto; }
+.prose pre code { @apply bg-transparent p-0 text-inherit; }
+.prose blockquote { @apply border-l-4 border-primary-light pl-4 my-3 italic text-text-muted; }
+.prose img { @apply rounded-lg my-4 max-w-full; }
+.prose hr { @apply my-8 border-border; }

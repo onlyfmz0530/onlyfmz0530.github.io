@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).slice(0, 3);
+---
+
+<BaseLayout title="首页" description="欢迎来到我的个人网站">
+  <!-- Hero -->
+  <section class="pt-20 pb-12 sm:pt-32 sm:pb-16 text-center">
+    <div class="max-w-2xl mx-auto px-4">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-4xl text-white font-bold">
+        M
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+        你好，我是 <span class="text-primary-light">你的名字</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-text-muted leading-relaxed mb-8 max-w-xl mx-auto">
+        一名软件工程师 / 设计师 / 创作者。专注于构建优雅、实用的数字产品。欢迎来到我的个人空间。
+      </p>
+      <div class="flex gap-4 justify-center">
+        <a href="/projects" class="px-5 py-2.5 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-sm">
+          查看项目
+        </a>
+        <a href="/contact" class="px-5 py-2.5 border border-border rounded-lg font-medium hover:bg-gray-50 transition-colors">
+          联系我
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选项目 -->
+  {projects.length > 0 && (
+    <section class="py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl font-bold mb-8 text-center">精选项目</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map(project => (
+            <ProjectCard
+              title={project.data.title}
+              description={project.data.description}
+              tags={project.data.tags}
+              link={project.data.link}
+              github={project.data.github}
+            />
+          ))}
+        </div>
+        <div class="text-center mt-8">
+          <a href="/projects" class="text-primary-light hover:text-primary font-medium transition-colors">
+            查看全部项目 &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 最新博客 -->
+  <section class="py-12 sm:py-16 bg-gray-50 -mx-4 sm:-mx-6 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 text-center">最新文章</h2>
+      <p class="text-center text-text-muted mb-8">博客文章将通过 Markdown 添加，届时将在此展示。</p>
+      <div class="text-center">
+        <a href="/blog" class="text-primary-light hover:text-primary font-medium transition-colors">
+          前往博客 &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

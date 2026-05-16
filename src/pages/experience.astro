@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import { getCollection } from 'astro:content';
+
+const experiences = await getCollection('experience');
+const items = experiences
+  .map(exp => ({
+    period: exp.data.period,
+    title: exp.data.title,
+    organization: exp.data.organization,
+    description: exp.data.description,
+    type: exp.data.type as 'work' | 'education',
+  }))
+  .sort((a, b) => {
+    const yearA = parseInt(a.period.split(' - ')[0]);
+    const yearB = parseInt(b.period.split(' - ')[0]);
+    return yearB - yearA;
+  });
+---
+
+<BaseLayout title="经历" description="我的工作和教育经历">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4">经历</h1>
+    <p class="text-text-muted mb-10">我的职业与教育历程。</p>
+
+    {items.length === 0 ? (
+      <div class="text-center py-16 text-text-muted">
+        <p class="text-lg mb-2">暂无经历</p>
+        <p class="text-sm">在 src/content/experience/ 目录下添加 .md 文件来创建经历条目</p>
+      </div>
+    ) : (
+      <Timeline items={items} />
+    )}
+  </div>
+</BaseLayout>
